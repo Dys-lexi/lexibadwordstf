@@ -87,7 +87,7 @@
 	</div>
 	{/if}
 	<div class="statsname" style = "font-size:small">	Word list taken from apex server script leak</div>
-
+	<div class="statsname" style = "font-size:small">	Website may be slower sob sob as it's on a hard drive now</div>
 	<!-- <div class="whomadethisshowthingy">
 		Support on
 		<u style="text-decoration-color: rgba(255,180,200,0.8)">

@@ -6,10 +6,12 @@ import re
 import inspect
 import random
 import threading
+import traceback
 from datetime import datetime
 try:
     pgpool = pool.ThreadedConnectionPool(5, 300, dsn="postgresql://pguserm:hiddenpassword@postgres:3452/realdb")
 except:
+    # traceback.print_exc()
     pgpool = pool.ThreadedConnectionPool(5, 300, dsn="postgresql://pguserm:hiddenpassword@localhost:3449/realdb")
 chatfilterroot = "./chatfilters/"
 
@@ -330,6 +332,13 @@ def init():
 
     c.execute("CREATE INDEX IF NOT EXISTS idx_usernames_name_trgm ON usernames USING GIN (name gin_trgm_ops)")
     c.execute("CREATE INDEX IF NOT EXISTS idx_usernames_steamid ON usernames (steamid)")
+
+
+
+
+    c.execute("ALTER INDEX idx_usernames_name_trgm SET TABLESPACE ssd")
+    c.execute("ALTER TABLE usernames SET TABLESPACE ssd")
+    # c.execute("ALTER INDEX idx_usernames_name_trgm SET TABLESPACE ssd_indexes")
     conn.commit()
     pgpool.putconn(conn)
 if "messages" not in tables:
